@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopUz — Online Store</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f4f5f7;color:#222}
+header{background:#172554;color:white;padding:22px;text-align:center}
+nav{background:#1e40af;padding:15px;text-align:center}
+nav a{color:white;margin:15px;text-decoration:none}
+.hero{padding:55px 20px;text-align:center;background:#dbeafe}
+.hero h1{font-size:38px}
+button{background:#2563eb;color:white;border:0;padding:12px 20px;border-radius:7px;cursor:pointer}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;padding:25px}
+.card{background:white;padding:18px;border-radius:12px;text-align:center;box-shadow:0 2px 10px #ddd}
+.card img{width:100%;height:180px;object-fit:contain}
+.price{color:#2563eb;font-weight:bold;font-size:20px}
+footer{background:#172554;color:white;text-align:center;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🛍️ ShopUz</h1>
+<p>Eng yaxshi mahsulotlar — qulay narxlarda!</p>
+</header>
+
+<nav>
+<a href="#">Bosh sahifa</a>
+<a href="#products">Mahsulotlar</a>
+<a href="#contact">Aloqa</a>
+</nav>
+
+<section class="hero">
+<h1>ShopUz Online Store</h1>
+<p>O'zingizga kerakli mahsulotlarni bizdan toping!</p>
+<button onclick="document.getElementById('products').scrollIntoView()">Xarid qilish</button>
+</section>
+
+<h2 style="text-align:center">Bizning mahsulotlar</h2>
+
+<section class="products" id="products">
+
+<div class="card">
+<img src="https://placehold.co/300x200?text=Telefon">
+<h3>Smartfon</h3>
+<p class="price">2 500 000 so'm</p>
+<button onclick="buy('Smartfon')">Sotib olish</button>
+</div>
+
+<div class="card">
+<img src="https://placehold.co/300x200?text=Notebook">
+<h3>Noutbuk</h3>
+<p class="price">6 500 000 so'm</p>
+<button onclick="buy('Noutbuk')">Sotib olish</button>
+</div>
+
+<div class="card">
+<img src="https://placehold.co/300x200?text=Headphones">
+<h3>Quloqchin</h3>
+<p class="price">350 000 so'm</p>
+<button onclick="buy('Quloqchin')">Sotib olish</button>
+</div>
+
+</section>
+
+<footer id="contact">
+<h3>ShopUz Online Store</h3>
+<p>Biz bilan bog'laning</p>
+<p>© 2026 ShopUz</p>
+</footer>
+
+<script>
+function buy(name){
+alert(name+" tanlandi! Buyurtmangiz uchun rahmat.");
+}
+</script>
+
+</body>
+</html>
