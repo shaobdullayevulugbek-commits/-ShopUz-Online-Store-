@@ -1,223 +1,360 @@
-# Byte-compiled / optimized / DLL files
-__pycache__/
-*.py[codz]
-*$py.class
 
-# C extensions
-*.so
+* {
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:Arial,sans-serif;
+}
 
-# Distribution / packaging
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-share/python-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-MANIFEST
+html {scroll-behavior:smooth}
+body {background:#f8fafc;color:#172033}
+.container {width:90%;max-width:1200px;margin:auto}
 
-# PyInstaller
-#   Usually these files are written by a python script from a template
-#   before PyInstaller builds the exe, so as to inject date/other infos into it.
-*.manifest
-*.spec
+.header {
+ background:white;
+ position:sticky;
+ top:0;
+ z-index:100;
+ box-shadow:0 2px 10px #0001;
+}
 
-# Installer logs
-pip-log.txt
-pip-delete-this-directory.txt
+.navbar {
+ min-height:75px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+}
 
-# Unit test / coverage reports
-htmlcov/
-.tox/
-.nox/
-.coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-*.py.cover
-*.lcov
-.hypothesis/
-.pytest_cache/
-cover/
+.logo {
+ font-size:28px;
+ font-weight:bold;
+ text-decoration:none;
+ color:#172033;
+}
 
-# Translations
-*.mo
-*.pot
+.logo span,footer span {color:#6366f1}
 
-# Django stuff:
-*.log
-local_settings.py
-db.sqlite3
-db.sqlite3-journal
+nav {display:flex;gap:18px;flex-wrap:wrap}
+nav a {text-decoration:none;color:#334155}
+nav a:hover {color:#6366f1}
 
-# Flask stuff:
-instance/
-.webassets-cache
+.header-actions {display:flex;gap:8px}
+.header-actions button {
+ border:0;
+ background:#eef2ff;
+ padding:12px;
+ border-radius:9px;
+ color:#4f46e5;
+ cursor:pointer;
+}
 
-# Scrapy stuff:
-.scrapy
+.hero {
+ background:linear-gradient(120deg,#eef2ff,#dbeafe);
+ padding:65px 0;
+}
 
-# Sphinx documentation
-docs/_build/
+.hero-content {
+ display:flex;
+ align-items:center;
+ gap:40px;
+}
 
-# PyBuilder
-.pybuilder/
-target/
+.hero-content > div {flex:1}
+.hero-content img {width:48%;border-radius:20px}
+.tag {color:#6366f1;font-weight:bold}
+.hero h1 {font-size:44px;margin:20px 0}
+.hero p {color:#64748b;line-height:1.7;margin-bottom:25px}
 
-# Jupyter Notebook
-.ipynb_checkpoints
+.btn {
+ display:inline-block;
+ border:0;
+ background:#6366f1;
+ color:white;
+ padding:13px 20px;
+ border-radius:9px;
+ cursor:pointer;
+ text-decoration:none;
+ font-weight:bold;
+}
 
-# IPython
-profile_default/
-ipython_config.py
+.btn:hover {background:#4f46e5}
+.full {width:100%;margin-top:12px}
 
-# pyenv
-#   For a library or package, you might want to ignore these files since the code is
-#   intended to run in multiple environments; otherwise, check them in:
-# .python-version
+.section {padding:60px 0}
+.section h2,.about h2 {text-align:center;font-size:30px}
+.subtitle {text-align:center;color:#64748b;margin:12px 0 30px}
 
-# pipenv
-#   According to pypa/pipenv#598, it is recommended to include Pipfile.lock in version control.
-#   However, in case of collaboration, if having platform-specific dependencies or dependencies
-#   having no cross-platform support, pipenv may install dependencies that don't work, or not
-#   install all needed dependencies.
-# Pipfile.lock
+.filters {display:flex;gap:12px;margin-bottom:30px}
+.filters input,.filters select {
+ flex:1;
+ min-width:0;
+ padding:14px;
+ border:1px solid #ddd;
+ border-radius:9px;
+ background:white;
+}
 
-# uv
-#   Similar to Pipfile.lock, it is generally recommended to include uv.lock in version control.
-#   This is especially recommended for binary packages to ensure reproducibility, and is more
-#   commonly ignored for libraries.
-# uv.lock
+.products-grid {
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:22px;
+}
 
-# poetry
-#   Similar to Pipfile.lock, it is generally recommended to include poetry.lock in version control.
-#   This is especially recommended for binary packages to ensure reproducibility, and is more
-#   commonly ignored for libraries.
-#   https://python-poetry.org/docs/basic-usage/#commit-your-poetrylock-file-to-version-control
-# poetry.lock
-# poetry.toml
+.product-card {
+ position:relative;
+ background:white;
+ padding:14px;
+ border-radius:14px;
+ box-shadow:0 4px 15px #0000000a;
+ transition:.3s;
+}
 
-# pdm
-#   Similar to Pipfile.lock, it is generally recommended to include pdm.lock in version control.
-#   pdm recommends including project-wide configuration in pdm.toml, but excluding .pdm-python.
-#   https://pdm-project.org/en/latest/usage/project/#working-with-version-control
-# pdm.lock
-# pdm.toml
-.pdm-python
-.pdm-build/
+.product-card:hover {transform:translateY(-5px)}
+.product-card img {
+ width:100%;
+ height:185px;
+ object-fit:cover;
+ border-radius:10px;
+}
 
-# pixi
-#   Similar to Pipfile.lock, it is generally recommended to include pixi.lock in version control.
-# pixi.lock
-#   Pixi creates a virtual environment in the .pixi directory, just like venv module creates one
-#   in the .venv directory. It is recommended not to include this directory in version control.
-.pixi/*
-!.pixi/config.toml
+.product-card h3 {margin:12px 0}
+.product-card button {
+ width:100%;
+ border:0;
+ padding:11px;
+ border-radius:8px;
+ margin-top:8px;
+ background:#6366f1;
+ color:white;
+ cursor:pointer;
+}
+.product-card .detail-btn {background:#e0e7ff;color:#4f46e5}
+.product-card .review-btn {background:#f1f5f9;color:#334155}
+.product-card .compare-btn {background:#0f766e}
+.product-card .heart {
+ position:absolute;
+ top:20px;
+ right:20px;
+ width:auto;
+ background:white;
+ color:#ef4444;
+ font-size:20px;
+ padding:7px 10px;
+ box-shadow:0 2px 8px #0002;
+}
+.price {color:#6366f1;font-weight:bold;margin:10px 0}
+.old-price {text-decoration:line-through;color:#94a3b8;font-size:13px}
+.discount {
+ position:absolute;
+ top:20px;
+ left:20px;
+ background:#ef4444;
+ color:white;
+ padding:6px 9px;
+ border-radius:7px;
+ font-size:12px;
+ z-index:2;
+}
+.rating {color:#f59e0b;font-size:13px}
 
-# PEP 582; used by e.g. github.com/David-OConnor/pyflow and github.com/pdm-project/pdm
-__pypackages__/
+.about {background:white;padding:60px 0}
+.features {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+ margin-top:35px;
+}
+.features div {
+ background:#f8fafc;
+ text-align:center;
+ padding:30px;
+ border-radius:12px;
+ font-size:25px;
+}
+.features h3 {font-size:18px;margin:12px}
+.features p {font-size:14px;color:#64748b}
 
-# Celery stuff
-celerybeat-schedule*
-celerybeat.pid
+.overlay {
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#0008;
+ z-index:199;
+}
+.overlay.active {display:block}
 
-# Redis
-*.rdb
-*.aof
-*.pid
+.side-panel {
+ position:fixed;
+ top:0;
+ right:-430px;
+ width:400px;
+ max-width:100%;
+ height:100vh;
+ background:white;
+ z-index:200;
+ padding:20px;
+ transition:.3s;
+ display:flex;
+ flex-direction:column;
+}
+.side-panel.active {right:0}
 
-# RabbitMQ
-mnesia/
-rabbitmq/
-rabbitmq-data/
+.panel-header {
+ display:flex;
+ justify-content:space-between;
+ margin-bottom:20px;
+}
+.panel-header button,.close-btn {
+ background:none;
+ border:0;
+ font-size:23px;
+ cursor:pointer;
+}
+.panel-body {flex:1;overflow-y:auto}
+.cart-item {
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ padding:14px 0;
+ border-bottom:1px solid #eee;
+}
+.cart-item button {
+ border:0;
+ padding:7px 10px;
+ border-radius:5px;
+ cursor:pointer;
+}
+.panel-footer {padding-top:15px}
+.panel-footer h3 {margin-top:10px}
 
-# ActiveMQ
-activemq-data/
+.promo-box {
+ background:#f1f5ff;
+ padding:14px;
+ border-radius:10px;
+ margin-top:12px;
+}
+.promo-row {display:flex;gap:7px;margin:10px 0}
+.promo-row input {
+ width:100%;
+ min-width:0;
+ padding:11px;
+ border:1px solid #ddd;
+ border-radius:8px;
+}
+.promo-row button {
+ border:0;
+ border-radius:8px;
+ padding:10px;
+ background:#6366f1;
+ color:white;
+ cursor:pointer;
+}
+#promo-message {font-size:13px;margin:6px 0}
 
-# SageMath parsed files
-*.sage.py
+.modal {
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#0009;
+ z-index:300;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+}
+.modal.active {display:flex}
+.modal-content {
+ background:white;
+ width:100%;
+ max-width:480px;
+ max-height:90vh;
+ overflow-y:auto;
+ border-radius:15px;
+ padding:25px;
+ position:relative;
+}
+.modal-content h2 {margin-bottom:20px}
+.close-btn {position:absolute;right:18px;top:15px}
+.modal-content label {display:block;margin:13px 0 7px;font-weight:bold}
+.modal-content input,.modal-content select,.modal-content textarea {
+ width:100%;
+ padding:12px;
+ border:1px solid #ddd;
+ border-radius:8px;
+}
+.modal-content textarea {min-height:80px;resize:vertical}
+.detail-image {
+ width:100%;
+ height:230px;
+ object-fit:cover;
+ border-radius:10px;
+ margin-bottom:15px;
+}
+.review {
+ background:#f1f5f9;
+ padding:12px;
+ border-radius:9px;
+ margin-top:10px;
+}
+.review p {margin-top:7px}
 
-# Environments
-.env
-.envrc
-.venv
-env/
-venv/
-ENV/
-env.bak/
-venv.bak/
+.compare-list {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+}
+.compare-card {
+ background:white;
+ padding:15px;
+ border-radius:12px;
+ box-shadow:0 3px 12px #0001;
+}
+.compare-card img {width:100%;height:120px;object-fit:cover}
+.compare-card button {
+ background:#ef4444;
+ color:white;
+ border:0;
+ border-radius:6px;
+ padding:8px;
+ margin-top:10px;
+ cursor:pointer;
+}
+.compare-table {
+ width:100%;
+ border-collapse:collapse;
+ margin-top:20px;
+ background:white;
+}
+.compare-table th,.compare-table td {
+ border:1px solid #ddd;
+ padding:12px;
+ text-align:left;
+}
 
-# Conda environments
-conda-meta/
+footer {
+ text-align:center;
+ background:#172033;
+ color:white;
+ padding:30px;
+}
+footer p {color:#94a3b8;margin-top:10px}
 
-# Spyder project settings
-.spyderproject
-.spyproject
+@media(max-width:900px) {
+ .products-grid {grid-template-columns:repeat(2,1fr)}
+ .hero h1 {font-size:34px}
+ .navbar {flex-wrap:wrap;padding:12px 0}
+ nav {order:3;width:100%;justify-content:center}
+}
 
-# Rope project settings
-.ropeproject
+@media(max-width:600px) {
+ .hero-content {flex-direction:column}
+ .hero-content img {width:100%}
+ .hero h1 {font-size:30px}
+ .products-grid {grid-template-columns:1fr}
+ .filters {flex-direction:column}
+ .features {grid-template-columns:1fr}
+ .compare-list {grid-template-columns:1fr}
+ .navbar {gap:12px}
+ nav {font-size:12px;gap:10px}
+}
 
-# mkdocs/Zensical documentation
-/site
-
-# mypy
-.mypy_cache/
-.dmypy.json
-dmypy.json
-
-# Pyre type checker
-.pyre/
-
-# pytype static type analyzer
-.pytype/
-
-# Cython debug symbols
-cython_debug/
-
-# PyCharm
-#   JetBrains specific template is maintained in a separate JetBrains.gitignore that can
-#   be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
-#   and can be added to the global gitignore or merged into this file.  For a more nuclear
-#   option (not recommended) you can uncomment the following to ignore the entire idea folder.
-# .idea/
-
-# Abstra
-#   Abstra is an AI-powered process automation framework.
-#   Ignore directories containing user credentials, local state, and settings.
-#   Learn more at https://abstra.io/docs
-.abstra/
-
-# Visual Studio Code
-#   Visual Studio Code specific template is maintained in a separate VisualStudioCode.gitignore that
-#   can be found at https://github.com/github/gitignore/blob/main/Global/VisualStudioCode.gitignore
-#   and can be added to the global gitignore or merged into this file. However, if you prefer, you
-#   could uncomment the following to ignore the entire vscode folder
-# .vscode/
-# Temporary file for partial code execution
-tempCodeRunnerFile.py
-
-# Ruff stuff:
-.ruff_cache/
-
-# PyPI configuration file
-.pypirc
-
-# Marimo
-marimo/_static/
-marimo/_lsp/
-__marimo__/
-
-# Streamlit
-.streamlit/secrets.toml
