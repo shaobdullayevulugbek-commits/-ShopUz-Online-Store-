@@ -1,190 +1,205 @@
-
+<?>, [05.12.2026 14:03]
 <!DOCTYPE html>
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ShopUz | Internet Do'kon</title>
-<link rel="stylesheet" href="style.css">
+<title>ShopUz Internet Do‘kon</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5fa;font-family:Arial;color:#202943}
+header{background:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #ddd}
+.logo{font-size:28px;font-weight:bold;color:#242b48}
+.logo span{color:#5555df}
+nav a{margin:10px;text-decoration:none;color:#333;font-weight:bold}
+button{cursor:pointer;border:0;border-radius:8px;padding:11px}
+.hero{background:linear-gradient(120deg,#171d3b,#5555df);color:white;padding:60px 8%}
+.hero h1{font-size:38px}
+.container{width:92%;max-width:1250px;margin:auto}
+section{padding:30px 0}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:20px 0}
+input,select{padding:13px;border:1px solid #ddd;border-radius:8px;width:100%}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:white;border-radius:13px;overflow:hidden;box-shadow:0 3px 12px #ddd}
+.photo{height:165px;display:flex;align-items:center;justify-content:center;font-size:65px;background:linear-gradient(135deg,#e5e7ff,#f6eaff)}
+.info{padding:15px}
+.info h3{margin:8px 0}
+.price{font-size:20px;font-weight:bold;color:#5555df;margin:12px 0}
+.detail{font-size:13px;color:#555;line-height:1.8}
+.actions{display:flex;gap:7px;margin-top:12px}
+.actions button{flex:1}
+.add{background:#5555df;color:white}
+.heart{background:#ffe5ed}
+.empty{grid-column:1/-1;text-align:center;padding:30px;color:#777}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:10;align-items:center;justify-content:center;padding:15px}
+.modalbox{background:white;padding:25px;border-radius:15px;width:100%;max-width:520px;max-height:85vh;overflow:auto}
+.modalbox h2{margin-top:0}
+.close{float:right;background:#eee}
+.review{border-bottom:1px solid #ddd;padding:10px 0}
+footer{background:#171d3b;color:white;text-align:center;padding:30px;margin-top:30px}
+@media(max-width:900px){.products{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:550px){header{flex-wrap:wrap}nav{width:100%}.filters{grid-template-columns:1fr}.products{grid-template-columns:1fr 1fr}.hero h1{font-size:28px}}
+</style>
 </head>
 <body>
 
-<header class="header">
- <div class="container navbar">
-  <a class="logo" href="#home">Shop<span>Uz</span></a>
-
-  <nav>
-   <a href="#home">Bosh sahifa</a>
-   <a href="#products">Mahsulotlar</a>
-   <a href="#favorites">Sevimlilar</a>
-   <a href="#compare">Solishtirish</a>
-   <a href="admin.html">Admin</a>
-  </nav>
-
-  <div class="header-actions">
-   <button onclick="toggleFavorites()">❤️ <span id="favorite-count">0</span></button>
-   <button onclick="toggleCart()">🛒 <span id="cart-count">0</span></button>
-  </div>
+<header>
+ <div class="logo">Shop<span>Uz</span></div>
+ <nav>
+  <a href="#home">Bosh sahifa</a>
+  <a href="#products">Mahsulotlar</a>
+  <a href="#favorites">Sevimlilar</a>
+ </nav>
+ <div>
+  <button onclick="showFavorites()">❤️ <span id="favCount">0</span></button>
+  <button onclick="showCart()">🛒 <span id="cartCount">0</span></button>
  </div>
 </header>
 
 <section class="hero" id="home">
- <div class="container hero-content">
-  <div>
-   <span class="tag">SHOPUZ ONLINE DO'KON</span>
-   <h1>Eng yaxshi mahsulotlar bir joyda!</h1>
-   <p>Sifatli mahsulotlar, qulay narxlar va ajoyib chegirmalar.</p>
-   <a href="#products" class="btn">Xarid qilish</a>
-  </div>
-  <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800" alt="Online shopping">
+ <div class="container">
+  <h1>ShopUz — barcha mahsulotlar bir joyda!</h1>
+  <p>Sifatli mahsulotlar, qulay narxlar va tezkor yetkazib berish.</p>
+  <a href="#products" style="background:white;color:#333;padding:13px 20px;border-radius:8px;text-decoration:none">Xarid qilish</a>
  </div>
 </section>
 
-<section class="container section" id="products">
+<section class="container" id="products">
  <h2>Bizning mahsulotlar</h2>
- <p class="subtitle">O'zingizga yoqqan mahsulotni tanlang</p>
-
+ <p>40 ta mahsulot orasidan o‘zingizga yoqqanini tanlang.</p>
  <div class="filters">
-  <input id="search" placeholder="🔍 Mahsulot qidirish...">
-  <select id="category">
+  <input id="search" placeholder="🔍 Mahsulot qidirish..." oninput="render()">
+  <select id="category" onchange="render()">
    <option value="all">Barcha kategoriyalar</option>
    <option value="electronics">Elektronika</option>
    <option value="clothes">Kiyimlar</option>
    <option value="shoes">Oyoq kiyimlar</option>
+   <option value="home">Uy jihozlari</option>
   </select>
-  <select id="sorting">
+  <select id="sort" onchange="render()">
    <option value="default">Saralash</option>
    <option value="cheap">Arzonidan qimmatiga</option>
    <option value="expensive">Qimmatidan arzoniga</option>
-   <option value="rating">Eng yuqori reyting</option>
+   <option value="rating">Reyting bo‘yicha</option>
+   <option value="sold">Eng ko‘p sotilgan</option>
   </select>
  </div>
-
- <div class="products-grid" id="products-list"></div>
+ <div class="products" id="productList"></div>
 </section>
 
-<section class="container section" id="favorites">
+<section class="container" id="favorites">
  <h2>❤️ Sevimli mahsulotlar</h2>
- <p class="subtitle">Siz saqlagan mahsulotlar</p>
- <div class="products-grid" id="favorites-list"></div>
+ <div class="products" id="favoriteList"></div>
 </section>
 
-<section class="container section compare-section" id="compare">
- <h2>⚖️ Mahsulotlarni solishtirish</h2>
- <p class="subtitle">3 tagacha mahsulotni taqqoslang</p>
- <div id="compare-list" class="compare-list"></div>
- <div id="compare-result"></div>
-</section>
-
-<section class="about">
- <div class="container">
-  <h2>Nima uchun ShopUz?</h2>
-  <div class="features">
-   <div>🚚<h3>Tez yetkazish</h3><p>Qulay yetkazib berish xizmati.</p></div>
-   <div>💎<h3>Sifatli mahsulot</h3><p>Sifatli mahsulotlar tanlovi.</p></div>
-   <div>💳<h3>Qulay xarid</h3><p>Oson buyurtma berish.</p></div>
-  </div>
+<?>, [05.12.2026 14:03]
+<div class="modal" id="detailsModal">
+ <div class="modalbox">
+  <button class="close" onclick="closeModal()">✖</button>
+  <div id="details"></div>
  </div>
-</section>
+</div>
 
-<!-- SAVATCHA -->
-<div class="overlay" id="cart-overlay" onclick="toggleCart()"></div>
-<aside class="side-panel" id="cart-panel">
- <div class="panel-header">
+<div class="modal" id="cartModal">
+ <div class="modalbox">
+  <button class="close" onclick="closeCart()">✖</button>
   <h2>🛒 Savatcha</h2>
-  <button onclick="toggleCart()">✕</button>
- </div>
- <div id="cart-items" class="panel-body"></div>
-
- <div class="promo-box">
-  <h3>🎟️ Promokod</h3>
-  <div class="promo-row">
-   <input id="promo-code" placeholder="Promokodni kiriting">
-   <button onclick="applyPromo()">Qo'llash</button>
-  </div>
-  <p id="promo-message"></p>
-  <p>Chegirma: <strong id="discount-price">0</strong> so'm</p>
- </div>
-
- <div class="panel-footer">
-  <p>Jami: <strong id="total-price">0</strong> so'm</p>
-  <h3>To'lanadi: <span id="final-price">0</span> so'm</h3>
-  <button class="btn full" onclick="openCheckout()">Buyurtma berish</button>
- </div>
-</aside>
-
-<!-- SEVIMLILAR PANELI -->
-<div class="overlay" id="favorites-overlay" onclick="toggleFavorites()"></div>
-<aside class="side-panel" id="favorites-panel">
- <div class="panel-header">
-  <h2>❤️ Sevimlilar</h2>
-  <button onclick="toggleFavorites()">✕</button>
- </div>
- <div id="favorite-items" class="panel-body"></div>
-</aside>
-
-<!-- MAHSULOT BATAFSIL -->
-<div class="modal" id="detail-modal">
- <div class="modal-content">
-  <button class="close-btn" onclick="closeModal('detail-modal')">✕</button>
-  <div id="detail-content"></div>
- </div>
-</div>
-
-<!-- BUYURTMA -->
-<div class="modal" id="checkout-modal">
- <div class="modal-content">
-  <button class="close-btn" onclick="closeModal('checkout-modal')">✕</button>
-  <h2>🚚 Buyurtma berish</h2>
-  <form id="order-form">
-   <label>Ismingiz</label>
-   <input id="customer-name" required placeholder="Ismingiz">
-
-   <label>Telefon raqamingiz</label>
-   <input id="customer-phone" type="tel" required placeholder="+998 90 123 45 67">
-
-   <label>Manzilingiz</label>
-   <textarea id="customer-address" required placeholder="Yetkazib berish manzili"></textarea>
-
-   <label>Qo'shimcha izoh</label>
-   <textarea id="customer-note" placeholder="Ixtiyoriy"></textarea>
-
-   <h3>To'lov: <span id="checkout-total">0</span> so'm</h3>
-   <button class="btn full" type="submit">Buyurtmani tasdiqlash</button>
-  </form>
- </div>
-</div>
-
-<!-- IZOHLAR -->
-<div class="modal" id="review-modal">
- <div class="modal-content">
-  <button class="close-btn" onclick="closeModal('review-modal')">✕</button>
-  <h2>⭐ Fikr bildirish</h2>
-  <form id="review-form">
-   <input type="hidden" id="review-product-id">
-   <label>Ismingiz</label>
-   <input id="review-name" required placeholder="Ismingiz">
-   <label>Baho</label>
-   <select id="review-rating">
-    <option value="5">⭐⭐⭐⭐⭐ 5</option>
-    <option value="4">⭐⭐⭐⭐ 4</option>
-    <option value="3">⭐⭐⭐ 3</option>
-    <option value="2">⭐⭐ 2</option>
-    <option value="1">⭐ 1</option>
-   </select>
-   <label>Izohingiz</label>
-   <textarea id="review-text" required placeholder="Fikringiz"></textarea>
-   <button class="btn full" type="submit">Yuborish</button>
-  </form>
+  <div id="cartItems"></div>
+  <h3 id="cartTotal"></h3>
+  <button class="add" onclick="checkout()">Buyurtma berish</button>
  </div>
 </div>
 
 <footer>
- <h2>Shop<span>Uz</span></h2>
- <p>© 2026 ShopUz. Barcha huquqlar himoyalangan.</p>
+ <h2>ShopUz</h2>
+ <p>Biz bilan xarid qilish yanada qulay!</p>
+ <p>© 2026 ShopUz</p>
 </footer>
 
-<script src="script.js"></script>
-</body>
-</html>
+<script>
+const names = [
+ ["iPhone 15 Pro","electronics","📱",12500000],
+ ["Samsung Galaxy S24","electronics","📱",9500000],
+ ["Redmi Note 13","electronics","📱",2800000],
+ ["Lenovo noutbuk","electronics","💻",7200000],
+ ["HP noutbuk","electronics","💻",6800000],
+ ["MacBook Air","electronics","💻",14500000],
+ ["Smart soat","electronics","⌚",650000],
+ ["Bluetooth quloqchin","electronics","🎧",350000],
+ ["Televizor Samsung","electronics","📺",6200000],
+ ["Planshet","electronics","📲",3200000],
+ ["Erkaklar futbolkasi","clothes","👕",120000],
+ ["Ayollar ko‘ylagi","clothes","👗",250000],
+ ["Qishki kurtka","clothes","🧥",450000],
+ ["Sport kiyimi","clothes","🥋",320000],
+ ["Jinsi shim","clothes","👖",220000],
+ ["Klassik ko‘ylak","clothes","👔",180000],
+ ["Ayollar sumkasi","clothes","👜",390000],
+ ["Qishki shapka","clothes","🧢",90000],
+ ["Sport krossovka","shoes","👟",550000],
+ ["Oq krossovka","shoes","👟",420000],
+ ["Erkaklar tuflisi","shoes","👞",480000],
+ ["Ayollar tuflisi","shoes","👠",350000],
+ ["Bolalar oyoq kiyimi","shoes","👟",190000],
+ ["Qishki etik","shoes","🥾",520000],
+ ["Uy uchun gilam","home","🧶",850000],
+ ["Stol lampasi","home","💡",180000],
+ ["Oshxona idishlari","home","🍽️",250000],
+ ["Elektr choynak","home","🫖",230000],
+ ["Changyutgich","home","🧹",1100000],
+ ["Mikroto‘lqinli pech","home","📦",1250000],
+ ["Dazmol","home","♨️",320000],
+ ["Konditsioner","home","❄️",4500000],
+ ["Kreslo","home","🪑",950000],
+ ["Kompyuter stoli","home","🪵",750000],
+ ["Yostiq to‘plami","home","🛏️",160000],
+ ["Sport sumkasi","clothes","🎒",210000],
+ ["Fotoapparat","electronics","📷",5200000],
+ ["Printer","electronics","🖨️",1850000],
+ ["Powerbank","electronics","🔋",220000],
+ ["O‘yin klaviaturasi","electronics","⌨️",390000]
+];
+
+const products = names.map((n,i)=>({
+ id:i+1,
+ name:n[0],
+ category:n[1],
+ emoji:n[2],
+ price:n[3],
+ rating:Number((4.2+(i%8)*0.1).toFixed(1)),
+ sold:125+i*37,
+ stock:85+i*3,
+ delivery:15000+(i%4)*5000,
+ sellers:2+(i%9),
+ reviews:[
+  {name:"Aziz",stars:5,text:"Mahsulot juda yaxshi, sifati yoqdi!"},
+  {name:"Madina",stars:4,text:"Narxiga yarasha yaxshi mahsulot."},
+  {name:"Javohir",stars:5,text:"Yetkazib berish tez bo‘ldi."}
+ ]
+}));
+
+let favorites=[];
+let cart=[];
+
+function money(n){
+ return Number(n).toLocaleString("uz-UZ")+" so‘m";
+}
+
+function card(p){
+ return `
+ <div class="card">
+  <div class="photo">${p.emoji}</div>
+  <div class="info">
+   <h3>${p.name}</h3>
+   <div>⭐ ${p.rating} / 5 (${p.reviews.length} izoh)</div>
+   <div class="price">${money(p.price)}</div>
+   <div class="detail">
+    🛍 Sotilgan: ${p.sold} ta<br>
+    📦 Omborda: ${p.stock} ta<br>
+    🚚 Yetkazish: ${money(p.delivery)}<br>
+    👥 Sotuvchilar: ${p.sellers} ta
+   </div>
+   <div class="actions">
+    <button class="heart" onclick="favorite(${p.id})">
+     ${favorites.includes(p
 
