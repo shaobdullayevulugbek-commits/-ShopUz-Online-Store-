@@ -1,49 +1,62 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ShopUz Internet Do‘kon</title>
+<title>UNO - Internet Do'kon</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f4f5fa;font-family:Arial;color:#202943}
-header{background:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #ddd}
-.logo{font-size:28px;font-weight:bold;color:#242b48}
-.logo span{color:#5555df}
-nav a{margin:10px;text-decoration:none;color:#333;font-weight:bold}
+header{background:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #ddd}
+.logo{font-size:30px;font-weight:bold;color:#5555df}
+nav a{margin:8px;text-decoration:none;color:#333;font-weight:bold}
 button{cursor:pointer;border:0;border-radius:8px;padding:11px}
-.hero{background:linear-gradient(120deg,#171d3b,#5555df);color:white;padding:60px 8%}
+button:disabled{opacity:.5;cursor:not-allowed}
+.hero{background:linear-gradient(120deg,#171d3b,#5555df);color:white;padding:55px 8%}
 .hero h1{font-size:38px}
 .container{width:92%;max-width:1250px;margin:auto}
 section{padding:30px 0}
 .filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:20px 0}
-input,select{padding:13px;border:1px solid #ddd;border-radius:8px;width:100%}
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.card{background:white;border-radius:13px;overflow:hidden;box-shadow:0 3px 12px #ddd}
-.photo{height:165px;display:flex;align-items:center;justify-content:center;font-size:65px;background:linear-gradient(135deg,#e5e7ff,#f6eaff)}
+input,select,textarea{padding:13px;border:1px solid #ddd;border-radius:8px;width:100%;font:inherit}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{background:white;border-radius:13px;overflow:hidden;box-shadow:0 3px 12px #ddd;transition:.2s}
+.card:hover{transform:translateY(-4px)}
+.photo{width:100%;height:190px;object-fit:cover;background:#eee;display:flex;align-items:center;justify-content:center;font-size:65px}
 .info{padding:15px}
-.info h3{margin:8px 0}
+.info h3{margin:8px 0;min-height:38px}
 .price{font-size:20px;font-weight:bold;color:#5555df;margin:12px 0}
 .detail{font-size:13px;color:#555;line-height:1.8}
-.actions{display:flex;gap:7px;margin-top:12px}
-.actions button{flex:1}
+.actions{display:flex;gap:6px;margin-top:12px}
+.actions button{flex:1;font-size:12px}
 .add{background:#5555df;color:white}
 .heart{background:#ffe5ed}
-.empty{grid-column:1/-1;text-align:center;padding:30px;color:#777}
-.modal{display:none;position:fixed;inset:0;background:#0008;z-index:10;align-items:center;justify-content:center;padding:15px}
-.modalbox{background:white;padding:25px;border-radius:15px;width:100%;max-width:520px;max-height:85vh;overflow:auto}
-.modalbox h2{margin-top:0}
+.empty{grid-column:1/-1;text-align:center;padding:30px;color:#777;background:white;border-radius:10px}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:10;align-items:center;justify-content:center;padding:15px}
+.modalbox{background:white;padding:25px;border-radius:15px;width:100%;max-width:520px;max-height:90vh;overflow:auto}
 .close{float:right;background:#eee}
 .review{border-bottom:1px solid #ddd;padding:10px 0}
 footer{background:#171d3b;color:white;text-align:center;padding:30px;margin-top:30px}
-@media(max-width:900px){.products{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:550px){header{flex-wrap:wrap}nav{width:100%}.filters{grid-template-columns:1fr}.products{grid-template-columns:1fr 1fr}.hero h1{font-size:28px}}
+.formgrid{display:grid;gap:12px;margin:15px 0}
+.cartrow{border-bottom:1px solid #ddd;padding:12px 0}
+.cartrow button{margin:5px 3px}
+@media(max-width:900px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){
+ header{justify-content:center}
+ nav{width:100%;text-align:center}
+ .filters{grid-template-columns:1fr}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .photo{height:135px}
+ .info{padding:10px}
+ .actions{flex-wrap:wrap}
+ .hero h1{font-size:27px}
+}
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">Shop<span>Uz</span></div>
+ <div class="logo">UN<span>O</span></div>
  <nav>
   <a href="#home">Bosh sahifa</a>
   <a href="#products">Mahsulotlar</a>
@@ -57,15 +70,17 @@ footer{background:#171d3b;color:white;text-align:center;padding:30px;margin-top:
 
 <section class="hero" id="home">
  <div class="container">
-  <h1>ShopUz — barcha mahsulotlar bir joyda!</h1>
+  <h1>UNO — barcha mahsulotlar bir joyda!</h1>
   <p>Sifatli mahsulotlar, qulay narxlar va tezkor yetkazib berish.</p>
-  <a href="#products" style="background:white;color:#333;padding:13px 20px;border-radius:8px;text-decoration:none">Xarid qilish</a>
+  <a href="#products" style="background:white;color:#333;padding:13px 20px;border-radius:8px;text-decoration:none;display:inline-block">Xarid qilish</a>
+  <p>📦 Mahsulotlar: <b>40 ta</b> | 🧾 Buyurtmalar: <b id="orderCount">0</b></p>
  </div>
 </section>
 
 <section class="container" id="products">
  <h2>Bizning mahsulotlar</h2>
- <p>40 ta mahsulot orasidan o‘zingizga yoqqanini tanlang.</p>
+ <p>40 ta mahsulot orasidan o'zingizga yoqqanini tanlang.</p>
+
  <div class="filters">
   <input id="search" placeholder="🔍 Mahsulot qidirish..." oninput="render()">
   <select id="category" onchange="render()">
@@ -79,8 +94,8 @@ footer{background:#171d3b;color:white;text-align:center;padding:30px;margin-top:
    <option value="default">Saralash</option>
    <option value="cheap">Arzonidan qimmatiga</option>
    <option value="expensive">Qimmatidan arzoniga</option>
-   <option value="rating">Reyting bo‘yicha</option>
-   <option value="sold">Eng ko‘p sotilgan</option>
+   <option value="rating">Reyting bo'yicha</option>
+   <option value="sold">Eng ko'p sotilgan</option>
   </select>
  </div>
  <div class="products" id="productList"></div>
@@ -90,80 +105,141 @@ footer{background:#171d3b;color:white;text-align:center;padding:30px;margin-top:
  <h2>❤️ Sevimli mahsulotlar</h2>
  <div class="products" id="favoriteList"></div>
 </section>
-<div class="modal" id="detailsModal">
+
+<div class="modal" id="detailsModal" onclick="if(event.target===this)closeModal()">
  <div class="modalbox">
   <button class="close" onclick="closeModal()">✖</button>
   <div id="details"></div>
  </div>
 </div>
 
-<div class="modal" id="cartModal">
+<div class="modal" id="cartModal" onclick="if(event.target===this)closeCart()">
  <div class="modalbox">
   <button class="close" onclick="closeCart()">✖</button>
   <h2>🛒 Savatcha</h2>
   <div id="cartItems"></div>
   <h3 id="cartTotal"></h3>
-  <button class="add" onclick="checkout()">Buyurtma berish</button>
+  <button class="add" onclick="openCheckout()">Buyurtma berish</button>
+ </div>
+</div>
+
+<div class="modal" id="checkoutModal" onclick="if(event.target===this)closeCheckout()">
+ <div class="modalbox">
+  <button class="close" onclick="closeCheckout()">✖</button>
+  <h2>Buyurtmani rasmiylashtirish</h2>
+  <form onsubmit="checkout(event)">
+   <div class="formgrid">
+    <input id="customerName" required minlength="2" placeholder="Ism familiyangiz">
+    <input id="customerPhone" required type="tel" placeholder="+998 90 123 45 67" pattern="[+]?[0-9 ()-]{9,20}">
+    <input id="customerAddress" required placeholder="Yetkazib berish manzili">
+    <textarea id="customerNote" rows="3" placeholder="Qo'shimcha izoh (ixtiyoriy)"></textarea>
+   </div>
+   <h3 id="checkoutTotal"></h3>
+   <button class="add" type="submit">Buyurtmani tasdiqlash</button>
+  </form>
  </div>
 </div>
 
 <footer>
- <h2>ShopUz</h2>
+ <h2>UNO</h2>
  <p>Biz bilan xarid qilish yanada qulay!</p>
- <p>© 2026 ShopUz</p>
+ <p>© 2026 UNO Internet Do'kon</p>
 </footer>
 
 <script>
-<script>
-const names = [
- ["iPhone 15 Pro","electronics","📱",12500000],
- ["Samsung Galaxy S24","electronics","📱",9500000],
- ["Redmi Note 13","electronics","📱",2800000],
- ["Lenovo noutbuk","electronics","💻",7200000],
- ["HP noutbuk","electronics","💻",6800000],
- ["MacBook Air","electronics","💻",14500000],
- ["Smart soat","electronics","⌚",650000],
- ["Bluetooth quloqchin","electronics","🎧",350000],
- ["Televizor Samsung","electronics","📺",6200000],
- ["Planshet","electronics","📲",3200000],
- ["Erkaklar futbolkasi","clothes","👕",120000],
- ["Ayollar ko‘ylagi","clothes","👗",250000],
- ["Qishki kurtka","clothes","🧥",450000],
- ["Sport kiyimi","clothes","🥋",320000],
- ["Jinsi shim","clothes","👖",220000],
- ["Klassik ko‘ylak","clothes","👔",180000],
- ["Ayollar sumkasi","clothes","👜",390000],
- ["Qishki shapka","clothes","🧢",90000],
- ["Sport krossovka","shoes","👟",550000],
- ["Oq krossovka","shoes","👟",420000],
- ["Erkaklar tuflisi","shoes","👞",480000],
- ["Ayollar tuflisi","shoes","👠",350000],
- ["Bolalar oyoq kiyimi","shoes","👟",190000],
- ["Qishki etik","shoes","🥾",520000],
- ["Uy uchun gilam","home","🧶",850000],
- ["Stol lampasi","home","💡",180000],
- ["Oshxona idishlari","home","🍽️",250000],
- ["Elektr choynak","home","🫖",230000],
- ["Changyutgich","home","🧹",1100000],
- ["Mikroto‘lqinli pech","home","📦",1250000],
- ["Dazmol","home","♨️",320000],
- ["Konditsioner","home","❄️",4500000],
- ["Kreslo","home","🪑",950000],
- ["Kompyuter stoli","home","🪵",750000],
- ["Yostiq to‘plami","home","🛏️",160000],
- ["Sport sumkasi","clothes","🎒",210000],
- ["Fotoapparat","electronics","📷",5200000],
- ["Printer","electronics","🖨️",1850000],
- ["Powerbank","electronics","🔋",220000],
- ["O‘yin klaviaturasi","electronics","⌨️",390000]
+const names=[
+["iPhone 15 Pro","electronics","📱",12500000],
+["Samsung Galaxy S24","electronics","📱",9500000],
+["Redmi Note 13","electronics","📱",2800000],
+["Lenovo noutbuk","electronics","💻",7200000],
+["HP noutbuk","electronics","💻",6800000],
+["MacBook Air","electronics","💻",14500000],
+["Smart soat","electronics","⌚",650000],
+["Bluetooth quloqchin","electronics","🎧",350000],
+["Televizor Samsung","electronics","📺",6200000],
+["Planshet","electronics","📲",3200000],
+["Erkaklar futbolkasi","clothes","👕",120000],
+["Ayollar ko'ylagi","clothes","👗",250000],
+["Qishki kurtka","clothes","🧥",450000],
+["Sport kiyimi","clothes","🥋",320000],
+["Jinsi shim","clothes","👖",220000],
+["Klassik ko'ylak","clothes","👔",180000],
+["Ayollar sumkasi","clothes","👜",390000],
+["Qishki shapka","clothes","🧢",90000],
+["Sport krossovka","shoes","👟",550000],
+["Oq krossovka","shoes","👟",420000],
+["Erkaklar tuflisi","shoes","👞",480000],
+["Ayollar tuflisi","shoes","👠",350000],
+["Bolalar oyoq kiyimi","shoes","👟",190000],
+["Qishki etik","shoes","🥾",520000],
+["Uy uchun gilam","home","🧶",850000],
+["Stol lampasi","home","💡",180000],
+["Oshxona idishlari","home","🍽️",250000],
+["Elektr choynak","home","🫖",230000],
+["Changyutgich","home","🧹",1100000],
+["Mikroto'lqinli pech","home","📦",1250000],
+["Dazmol","home","♨️",320000],
+["Konditsioner","home","❄️",4500000],
+["Kreslo","home","🪑",950000],
+["Kompyuter stoli","home","🪵",750000],
+["Yostiq to'plami","home","🛏️",160000],
+["Sport sumkasi","clothes","🎒",210000],
+["Fotoapparat","electronics","📷",5200000],
+["Printer","electronics","🖨️",1850000],
+["Powerbank","electronics","🔋",220000],
+["O'yin klaviaturasi","electronics","⌨️",390000]
 ];
 
-const products = names.map((n,i)=>({
+const photos=[
+"photo-1511707171634-5f897ff02aa9",
+"photo-1598327105666-5b89351aff97",
+"photo-1598327105666-5b89351aff97",
+"photo-1496181133206-80ce9b88a853",
+"photo-1496181133206-80ce9b88a853",
+"photo-1517336714731-489689fd1ca8",
+"photo-1523275335684-37898b6baf30",
+"photo-1505740420928-5e560c06d30e",
+"photo-1593359677879-a4bb92f829d1",
+"photo-1544244015-0df4b3ffc6b0",
+"photo-1521572163474-6864f9cf17ab",
+"photo-1515372039744-b8f02a3ae446",
+"photo-1544923246-77307dd654cb",
+"photo-1517836357463-d25dfeac3438",
+"photo-1542272604-787c3835535d",
+"photo-1596755094514-f87e34085b2c",
+"photo-1584917865442-de89df76afd3",
+"photo-1521369909029-2afed882baee",
+"photo-1542291026-7eec264c27ff",
+"photo-1542291026-7eec264c27ff",
+"photo-1614252369475-531eba835eb1",
+"photo-1543163521-1bf539c55dd2",
+"photo-1514989940723-e8e51635b782",
+"photo-1542291026-7eec264c27ff",
+"photo-1600210492486-724fe5c67fb0",
+"photo-1507473885765-e6ed057f782c",
+"photo-1490312278390-ab64016e0aa9",
+"photo-1602143407151-7111542de6e8",
+"photo-1558317374-067fb5f30001",
+"photo-1585238342024-78d387f4a707",
+"photo-1585771724684-38269d6639fd",
+"photo-1631545806609-0b6e8e5b9b5b",
+"photo-1505693416388-ac5ce068fe85",
+"photo-1497366754035-f200968a6e72",
+"photo-1616627451515-cbc80e6ecee5",
+"photo-1553062407-98eeb64c6a62",
+"photo-1516035069371-29a1b244cc32",
+"photo-1498050108023-c5249f4df085",
+"photo-1609592806596-b43bada2f4c3",
+"photo-1587829741301-dc798b83add3"
+];
+
+const products=names.map((n,i)=>({
  id:i+1,
  name:n[0],
  category:n[1],
  emoji:n[2],
  price:n[3],
+ image:"https://images.unsplash.com/"+photos[i]+"?auto=format&fit=crop&w=600&q=80",
  rating:Number((4.2+(i%8)*0.1).toFixed(1)),
  sold:125+i*37,
  stock:85+i*3,
@@ -172,24 +248,67 @@ const products = names.map((n,i)=>({
  reviews:[
   {name:"Aziz",stars:5,text:"Mahsulot juda yaxshi, sifati yoqdi!"},
   {name:"Madina",stars:4,text:"Narxiga yarasha yaxshi mahsulot."},
-  {name:"Javohir",stars:5,text:"Yetkazib berish tez bo‘ldi."}
+  {name:"Javohir",stars:5,text:"Yetkazib berish tez bo'ldi."}
  ]
 }));
 
-let favorites=[];
-let cart=[];
+function load(key,fallback){
+ try{return JSON.parse(localStorage.getItem(key))??fallback}
+ catch{return fallback}
+}
+
+let favorites=load("shopFavorites",[]);
+let cart=load("shopCart",[]);
+let orders=load("shopOrders",[]);
+
+favorites=favorites.filter(id=>products.some(p=>p.id===id));
+cart=cart.filter(x=>x&&products.some(p=>p.id===x.id)&&Number.isInteger(x.qty)&&x.qty>0);
+
+function save(){
+ try{
+  localStorage.setItem("shopFavorites",JSON.stringify(favorites));
+  localStorage.setItem("shopCart",JSON.stringify(cart));
+  localStorage.setItem("shopOrders",JSON.stringify(orders));
+  localStorage.setItem("shopStock",JSON.stringify(
+   products.map(p=>({id:p.id,stock:p.stock,sold:p.sold}))
+  ));
+ }catch(e){console.error("Saqlash xatosi:",e)}
+}
+
+function loadStock(){
+ const saved=load("shopStock",[]);
+ saved.forEach(x=>{
+  const p=products.find(p=>p.id===x.id);
+  if(p&&Number.isFinite(x.stock)&&Number.isFinite(x.sold)){
+   p.stock=Math.max(0,x.stock);
+   p.sold=Math.max(0,x.sold);
+  }
+ });
+}
 
 function money(n){
- return Number(n).toLocaleString("uz-UZ")+" so‘m";
+ return Number(n).toLocaleString("uz-UZ")+" so'm";
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function imageHTML(p,large=false){
+ const cls=large?'style="width:100%;height:220px;object-fit:cover;border-radius:10px"':'class="photo"';
+ return `<img ${cls} src="${p.image}" alt="${escapeHTML(p.name)}" loading="lazy"
+ onerror="this.onerror=null;this.outerHTML='<div class=photo>${p.emoji}</div>'">`;
 }
 
 function card(p){
  return `
  <div class="card">
-  <div class="photo">${p.emoji}</div>
+  ${imageHTML(p)}
   <div class="info">
-   <h3>${p.name}</h3>
-   <div>⭐ ${p.rating} / 5 (${p.reviews.length} izoh)</div>
+   <h3>${escapeHTML(p.name)}</h3>
+   <div>⭐ ${p.rating}/5 (${p.reviews.length} izoh)</div>
    <div class="price">${money(p.price)}</div>
    <div class="detail">
     🛍 Sotilgan: ${p.sold} ta<br>
@@ -198,70 +317,62 @@ function card(p){
     👥 Sotuvchilar: ${p.sellers} ta
    </div>
    <div class="actions">
-    <button class="heart" onclick="favorite(${p.id})">
-     ${favorites.includes(p.id)?"❤️":"♡"}
-    </button>
+    <button class="heart" onclick="favorite(${p.id})">${favorites.includes(p.id)?"❤️":"♡"}</button>
     <button onclick="details(${p.id})">Batafsil</button>
-    <button class="add" onclick="addCart(${p.id})">Savatga</button>
+    <button class="add" onclick="addCart(${p.id})" ${p.stock===0?"disabled":""}>Savatga</button>
    </div>
   </div>
  </div>`;
 }
 
 function render(){
- const search=document.getElementById("search").value.toLowerCase();
+ const search=document.getElementById("search").value.trim().toLowerCase();
  const category=document.getElementById("category").value;
  const sort=document.getElementById("sort").value;
 
  let list=products.filter(p=>
-  p.name.toLowerCase().includes(search) &&
-  (category==="all" || p.category===category)
+  p.name.toLowerCase().includes(search)&&
+  (category==="all"||p.category===category)
  );
 
- if(sort==="cheap") list.sort((a,b)=>a.price-b.price);
- if(sort==="expensive") list.sort((a,b)=>b.price-a.price);
- if(sort==="rating") list.sort((a,b)=>b.rating-a.rating);
- if(sort==="sold") list.sort((a,b)=>b.sold-a.sold);
+ if(sort==="cheap")list.sort((a,b)=>a.price-b.price);
+ if(sort==="expensive")list.sort((a,b)=>b.price-a.price);
+ if(sort==="rating")list.sort((a,b)=>b.rating-a.rating);
+ if(sort==="sold")list.sort((a,b)=>b.sold-a.sold);
 
  document.getElementById("productList").innerHTML=
- list.length ? list.map(card).join("") :
- '<div class="empty">Mahsulot topilmadi.</div>';
+ list.length?list.map(card).join(""):'<div class="empty">Mahsulot topilmadi.</div>';
 
  renderFavorites();
+ updateCart();
+ document.getElementById("orderCount").textContent=orders.length;
 }
 
 function favorite(id){
- if(favorites.includes(id)){
-  favorites=favorites.filter(x=>x!==id);
- }else{
-  favorites.push(id);
- }
+ favorites=favorites.includes(id)?
+  favorites.filter(x=>x!==id):[...favorites,id];
+ save();
  render();
 }
 
 function renderFavorites(){
  document.getElementById("favCount").textContent=favorites.length;
-
  const list=products.filter(p=>favorites.includes(p.id));
-
  document.getElementById("favoriteList").innerHTML=
- list.length ? list.map(card).
-join("") :
- '<div class="empty">Sevimli mahsulotlar hozircha yo‘q.</div>';
+ list.length?list.map(card).join(""):'<div class="empty">Sevimli mahsulotlar hozircha yo‘q.</div>';
 }
 
 function showFavorites(){
- document.getElementById("favorites").scrollIntoView({
-  behavior:"smooth"
- });
+ document.getElementById("favorites").scrollIntoView({behavior:"smooth"});
 }
 
 function details(id){
  const p=products.find(x=>x.id===id);
+ if(!p)return;
 
  document.getElementById("details").innerHTML=`
-  <div class="photo">${p.emoji}</div>
-  <h2>${p.name}</h2>
+  ${imageHTML(p,true)}
+  <h2>${escapeHTML(p.name)}</h2>
   <h3 class="price">${money(p.price)}</h3>
   <p>⭐ Reyting: ${p.rating}/5</p>
   <p>🛍 Sotilgan: ${p.sold} ta</p>
@@ -271,15 +382,11 @@ function details(id){
   <h3>Mijozlar izohlari</h3>
   ${p.reviews.map(r=>`
    <div class="review">
-    <b>${r.name}</b> ⭐ ${r.stars}/5
-    <p>${r.text}</p>
-   </div>
-  `).join("")}
-  <button class="add" onclick="addCart(${p.id});closeModal()">
-   Savatga qo‘shish
-  </button>
+    <b>${escapeHTML(r.name)}</b> ⭐ ${r.stars}/5
+    <p>${escapeHTML(r.text)}</p>
+   </div>`).join("")}
+  <button class="add" onclick="addCart(${p.id});closeModal()">Savatga qo'shish</button>
  `;
-
  document.getElementById("detailsModal").style.display="flex";
 }
 
@@ -289,25 +396,21 @@ function closeModal(){
 
 function addCart(id){
  const p=products.find(x=>x.id===id);
- const item=cart.find(x=>x.id===id);
+ if(!p)return;
 
- if(p.stock<=0){
-  alert("Mahsulot omborda qolmagan!");
-  return;
- }
+ const item=cart.find(x=>x.id===id);
+ if(p.stock<=0){alert("Mahsulot omborda qolmagan!");return}
 
  if(item){
-  if(item.qty>=p.stock){
-   alert("Omborda yetarli mahsulot yo‘q!");
-   return;
-  }
+  if(item.qty>=p.stock){alert("Omborda yetarli mahsulot yo'q!");return}
   item.qty++;
  }else{
   cart.push({id:id,qty:1});
  }
 
+ save();
  updateCart();
- alert("Mahsulot savatga qo‘shildi!");
+ alert("Mahsulot savatga qo'shildi!");
 }
 
 function updateCart(){
@@ -326,7 +429,6 @@ function closeCart(){
 
 function renderCart(){
  let total=0;
-
  const box=document.getElementById("cartItems");
 
  if(cart.length===0){
@@ -337,79 +439,114 @@ function renderCart(){
 
  box.innerHTML=cart.map(item=>{
   const p=products.find(x=>x.id===item.id);
+  if(!p)return "";
+
   total+=(p.price+p.delivery)*item.qty;
 
   return `
-   <div class="review">
-    <b>${p.name}</b><br>
+   <div class="cartrow">
+    <b>${escapeHTML(p.name)}</b><br>
     ${money(p.price)} × ${item.qty}<br>
-    Yetkazish: ${money(p.delivery)}
-    <br><br>
+    Yetkazish: ${money(p.delivery)}<br>
     <button onclick="changeQty(${p.id},-1)">−</button>
     <button onclick="changeQty(${p.id},1)">+</button>
-    <button onclick="removeCart(${p.id})">O‘chirish</button>
-   </div>
-  `;
+    <button onclick="removeCart(${p.id})">O'chirish</button>
+   </div>`;
  }).join("");
 
- document.getElementById("cartTotal").textContent=
- "Jami: "+money(total);
+ document.getElementById("cartTotal").textContent="Jami: "+money(total);
 }
 
 function changeQty(id,amount){
  const item=cart.find(x=>x.id===id);
  const p=products.find(x=>x.id===id);
+ if(!item||!p)return;
 
- if(!item)return;
-
- if(amount>0 && item.qty>=p.stock){
-  alert("Omborda yetarli mahsulot yo‘q!");
+ if(amount>0&&item.qty>=p.stock){
+  alert("Omborda yetarli mahsulot yo'q!");
   return;
  }
 
  item.qty+=amount;
-
  if(item.qty<=0){
   cart=cart.filter(x=>x.id!==id);
  }
-
- updateCart();
+ save();
  renderCart();
+ updateCart();
 }
 
 function removeCart(id){
  cart=cart.filter(x=>x.id!==id);
- updateCart();
+ save();
  renderCart();
+ updateCart();
 }
 
-function checkout(){
- if(cart.length===0){
-  alert("Savatcha bo‘sh!");
-  return;
+function openCheckout(){
+ if(!cart.length){alert("Savatcha bo'sh!");return}
+
+ for(const item of cart){
+  const p=products.find(x=>x.id===item.id);
+  if(!p||item.qty>p.stock){
+   alert("Mahsulotlardan biri omborda yetarli emas!");
+   return;
+  }
  }
 
  let total=0;
-
  cart.forEach(item=>{
   const p=products.find(x=>x.id===item.id);
   total+=(p.price+p.delivery)*item.qty;
  });
 
- let name=prompt("Ism familiyangizni kiriting:");
- if(!name)return;
+ document.getElementById("checkoutTotal").textContent="Jami: "+money(total);
+ document.getElementById("checkoutModal").style.display="flex";
+}
 
- let phone=prompt("Telefon raqamingizni kiriting:");
- if(!phone)return;
+function closeCheckout(){
+ document.getElementById("checkoutModal").style.display="none";
+}
 
- let address=prompt("Yetkazib berish manzilingizni kiriting:");
- if(!address)return;
+function checkout(event){
+ event.preventDefault();
+
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+ const note=document.getElementById("customerNote").value.trim();
+
+ if(!name||!phone||!address)return;
+
+ for(const item of cart){
+  const p=products.find(x=>x.id===item.id);
+  if(!p||item.qty>p.stock){
+   alert("Mahsulot omborda yetarli emas!");
+   return;
+  }
+ }
+
+ let total=0;
+ const orderItems=cart.map(item=>{
+  const p=products.find(x=>x.id===item.id);
+  total+=(p.price+p.delivery)*item.qty;
+  return {name:p.name,price:p.price,qty:item.qty};
+ });
 
  cart.forEach(item=>{
   const p=products.find(x=>x.id===item.id);
   p.stock-=item.qty;
   p.sold+=item.qty;
  });
+
+ orders.push({
+  id:Date.now(),
+  name,phone,address,note,total,
+  items:orderItems,
+  date:new Date().toLocaleString("uz-UZ")
+ });
+
+ save();
 
  alert(
   "Buyurtma qabul qilindi!\n"+
@@ -420,13 +557,15 @@ function checkout(){
  );
 
  cart=[];
- updateCart();
+ save();
  render();
+ closeCheckout();
  closeCart();
+ document.getElementById("checkoutForm")?.reset();
 }
 
+loadStock();
 render();
-updateCart();
 </script>
 </body>
 </html>
