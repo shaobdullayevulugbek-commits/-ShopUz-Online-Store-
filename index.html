@@ -1,86 +1,571 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOVA — Savdo maydoni</title>
+<title>UNO - Internet Do'kon</title>
 <style>
-:root{--green:#176b4b;--dark:#14291e;--lime:#d2f477;--paper:#f5f7f2;--line:#e4e9e1;--muted:#748078}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:#1d2a22;font-family:Arial,sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
-.topline{background:var(--dark);color:#e5eee7;padding:9px 5%;font-size:12px;display:flex;justify-content:space-between;gap:10px}
-header{background:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line);padding:14px 5%;display:flex;align-items:center;gap:24px}
-.brand{font-size:28px;font-weight:900;letter-spacing:-1px;color:var(--green)}.brand span{color:#f39b52}
-.search{flex:1;position:relative}.search input{width:100%;padding:13px 15px 13px 42px;border:1px solid var(--line);border-radius:12px;background:#f8faf6;outline:none}.search:before{content:"⌕";position:absolute;left:14px;top:6px;font-size:25px;color:var(--muted)}
-.head-actions{display:flex;gap:8px}.head-actions button{background:#eff4ec;padding:11px 13px;border-radius:10px;font-weight:bold;color:#203328}.count{background:#f5a45f;border-radius:20px;padding:2px 6px;font-size:11px}
-nav{display:flex;gap:22px;padding:13px 5%;background:#fff;border-bottom:1px solid var(--line);font-size:13px}nav a{color:#526159;text-decoration:none;font-weight:bold}
-.wrap{width:min(1200px,92%);margin:auto}
-.hero{margin:26px auto 0;background:#173e2c;border-radius:23px;min-height:290px;color:white;display:grid;grid-template-columns:1.2fr .8fr;overflow:hidden}
-.hero-copy{padding:45px 7%}.eyebrow{color:var(--lime);font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
-.hero h1{font-size:clamp(32px,4vw,50px);line-height:1.06;max-width:560px;margin:15px 0}.hero p{color:#d2e0d5;max-width:430px;line-height:1.6}
-.primary{background:var(--lime);color:#183a29;padding:13px 20px;border-radius:10px;font-weight:bold;margin-top:10px}
-.hero-art{display:grid;place-items:center;font-size:125px;background:radial-gradient(circle at 55% 50%,#4f805b,#173e2c 65%)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 35px}.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:17px 20px}.stat strong{display:block;font-size:22px}.stat small{color:var(--muted)}
-.section-head{display:flex;align-items:end;justify-content:space-between;margin:34px 0 17px}.section-head h2{margin:0;font-size:25px}.section-head p{margin:6px 0 0;color:var(--muted);font-size:13px}
-.tools{display:flex;gap:10px;margin-bottom:18px}.tools select{padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:white;color:#203328}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.product{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s}.product:hover{transform:translateY(-4px);box-shadow:0 12px 25px #193b2512}
-.visual{height:170px;background:linear-gradient(145deg,#eef3e9,#dce8d8);display:grid;place-items:center;font-size:70px;position:relative}.tag{position:absolute;top:12px;left:12px;background:var(--lime);padding:5px 9px;border-radius:20px;font-size:10px;font-weight:bold}
-.pbody{padding:14px}.pbody h3{font-size:15px;margin:0 0 8px;min-height:36px}.rating{font-size:12px;color:#b77927}.price{font-size:19px;font-weight:900;margin:11px 0;color:var(--green)}.sub{font-size:11px;color:var(--muted);line-height:1.8}
-.buttons{display:flex;gap:6px;margin-top:12px}.buttons button{flex:1;border-radius:8px;padding:10px 6px;font-size:12px;font-weight:bold}.buy{background:var(--green);color:white}.more{background:#edf3eb;color:var(--green)}
-.empty{background:white;border:1px dashed #cbd6c9;padding:28px;border-radius:14px;text-align:center;color:var(--muted);grid-column:1/-1}
-.modal{display:none;position:fixed;inset:0;background:#07160dcc;z-index:20;align-items:center;justify-content:center;padding:15px}.dialog{width:min(520px,100%);max-height:90vh;overflow:auto;background:white;border-radius:18px;padding:22px}.dialog-head{display:flex;justify-content:space-between;align-items:center}.dialog-head h2{margin:0}.x{background:#eef2ec;border-radius:8px;padding:8px 11px}
-.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;font-weight:bold;color:#526159}.field input,.field textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px}
-.cartline{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}.cartline button{padding:5px 9px;border-radius:7px;background:#edf3eb}
-footer{margin-top:55px;background:var(--dark);color:#dce9df;padding:35px 5%;text-align:center}footer strong{font-size:24px;color:var(--lime)}
-@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}header{flex-wrap:wrap}.search{order:3;flex-basis:100%}}
-@media(max-width:620px){.topline{font-size:10px}.head-actions{margin-left:auto}nav{overflow:auto;white-space:nowrap}.hero{grid-template-columns:1fr}.hero-copy{padding:32px 8%}.hero-art{height:120px;font-size:80px}.stats{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.visual{height:125px;font-size:52px}.pbody{padding:10px}.pbody h3{font-size:13px}.price{font-size:16px}.tools{flex-wrap:wrap}.tools select{flex:1}}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5fa;font-family:Arial;color:#202943}
+header{background:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #ddd}
+.logo{font-size:30px;font-weight:bold;color:#5555df}
+nav a{margin:8px;text-decoration:none;color:#333;font-weight:bold}
+button{cursor:pointer;border:0;border-radius:8px;padding:11px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.hero{background:linear-gradient(120deg,#171d3b,#5555df);color:white;padding:55px 8%}
+.hero h1{font-size:38px}
+.container{width:92%;max-width:1250px;margin:auto}
+section{padding:30px 0}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:20px 0}
+input,select,textarea{padding:13px;border:1px solid #ddd;border-radius:8px;width:100%;font:inherit}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{background:white;border-radius:13px;overflow:hidden;box-shadow:0 3px 12px #ddd;transition:.2s}
+.card:hover{transform:translateY(-4px)}
+.photo{width:100%;height:190px;object-fit:cover;background:#eee;display:flex;align-items:center;justify-content:center;font-size:65px}
+.info{padding:15px}
+.info h3{margin:8px 0;min-height:38px}
+.price{font-size:20px;font-weight:bold;color:#5555df;margin:12px 0}
+.detail{font-size:13px;color:#555;line-height:1.8}
+.actions{display:flex;gap:6px;margin-top:12px}
+.actions button{flex:1;font-size:12px}
+.add{background:#5555df;color:white}
+.heart{background:#ffe5ed}
+.empty{grid-column:1/-1;text-align:center;padding:30px;color:#777;background:white;border-radius:10px}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:10;align-items:center;justify-content:center;padding:15px}
+.modalbox{background:white;padding:25px;border-radius:15px;width:100%;max-width:520px;max-height:90vh;overflow:auto}
+.close{float:right;background:#eee}
+.review{border-bottom:1px solid #ddd;padding:10px 0}
+footer{background:#171d3b;color:white;text-align:center;padding:30px;margin-top:30px}
+.formgrid{display:grid;gap:12px;margin:15px 0}
+.cartrow{border-bottom:1px solid #ddd;padding:12px 0}
+.cartrow button{margin:5px 3px}
+@media(max-width:900px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){
+ header{justify-content:center}
+ nav{width:100%;text-align:center}
+ .filters{grid-template-columns:1fr}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .photo{height:135px}
+ .info{padding:10px}
+ .actions{flex-wrap:wrap}
+ .hero h1{font-size:27px}
+}
 </style>
 </head>
 <body>
-<div class="topline"><span>✦ NOVA — yangi xarid tajribasi</span><span>Yetkazib berish: 1–3 kun · Xizmat: 09:00–21:00</span></div>
+
 <header>
-  <div class="brand">NOVA<span>.</span></div>
-  <div class="search"><input id="search" placeholder="Mahsulot nomini yozing..." oninput="render()"></div>
-  <div class="head-actions"><button onclick="openFavorites()">♡ <span id="favCount" class="count">0</span></button><button onclick="openCart()">Savat 🛒 <span id="cartCount" class="count">0</span></button></div>
+ <div class="logo">UN<span>O</span></div>
+ <nav>
+  <a href="#home">Bosh sahifa</a>
+  <a href="#products">Mahsulotlar</a>
+  <a href="#favorites">Sevimlilar</a>
+ </nav>
+ <div>
+  <button onclick="showFavorites()">❤️ <span id="favCount">0</span></button>
+  <button onclick="showCart()">🛒 <span id="cartCount">0</span></button>
+ </div>
 </header>
-<nav><a href="#home">Bosh sahifa</a><a href="#catalog">Katalog</a><a href="#popular">Ommabop</a><a href="#footer">Aloqa</a></nav>
-<main class="wrap">
-<section class="hero" id="home"><div class="hero-copy"><div class="eyebrow">Tanlovingiz — yangi imkoniyat</div><h1>Har kuni kerakli narsalar, bir joyda.</h1><p>NOVA katalogidan o‘zingizga mos mahsulotni toping. Qulay narx, sodda buyurtma va ishonchli xizmat.</p><button class="primary" onclick="document.getElementById('catalog').scrollIntoView()">Katalogni ko‘rish ↗</button></div><div class="hero-art">🛍️</div></section>
-<div class="stats"><div class="stat"><strong id="productTotal">24</strong><small>Tanlangan mahsulot</small></div><div class="stat"><strong id="orderTotal">0</strong><small>Qabul qilingan buyurtma</small></div><div class="stat"><strong>1–3 kun</strong><small>Yetkazib berish muddati</small></div></div>
-<section id="catalog"><div class="section-head"><div><h2>Katalog</h2><p>Mahsulotlarni tanlang va savatga qo‘shing.</p></div></div>
-<div class="tools"><select id="category" onchange="render()"><option value="all">Barcha bo‘limlar</option><option value="tech">Texnika</option><option value="style">Kiyim-kechak</option><option value="home">Uy uchun</option><option value="sport">Sport</option></select><select id="sort" onchange="render()"><option value="default">Tavsiya etilgan</option><option value="low">Arzon narx</option><option value="high">Qimmat narx</option><option value="rating">Yuqori reyting</option></select></div>
-<div class="grid" id="products"></div></section>
-<section id="popular"><div class="section-head"><div><h2>Ommabop tanlovlar</h2><p>Mijozlar ko‘p tanlayotgan mahsulotlar.</p></div></div><div class="grid" id="popularList"></div></section>
-</main>
-<footer id="footer"><strong>NOVA.</strong><p>Xarid qilishning yangi usuli.</p><small>© 2026 NOVA Savdo maydoni · Barcha huquqlar himoyalangan</small></footer>
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="dialog"><div class="dialog-head"><h2 id="modalTitle">Ma’lumot</h2><button class="x" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
+
+<section class="hero" id="home">
+ <div class="container">
+  <h1>UNO — barcha mahsulotlar bir joyda!</h1>
+  <p>Sifatli mahsulotlar, qulay narxlar va tezkor yetkazib berish.</p>
+  <a href="#products" style="background:white;color:#333;padding:13px 20px;border-radius:8px;text-decoration:none;display:inline-block">Xarid qilish</a>
+  <p>📦 Mahsulotlar: <b>40 ta</b> | 🧾 Buyurtmalar: <b id="orderCount">0</b></p>
+ </div>
+</section>
+
+<section class="container" id="products">
+ <h2>Bizning mahsulotlar</h2>
+ <p>40 ta mahsulot orasidan o'zingizga yoqqanini tanlang.</p>
+
+ <div class="filters">
+  <input id="search" placeholder="🔍 Mahsulot qidirish..." oninput="render()">
+  <select id="category" onchange="render()">
+   <option value="all">Barcha kategoriyalar</option>
+   <option value="electronics">Elektronika</option>
+   <option value="clothes">Kiyimlar</option>
+   <option value="shoes">Oyoq kiyimlar</option>
+   <option value="home">Uy jihozlari</option>
+  </select>
+  <select id="sort" onchange="render()">
+   <option value="default">Saralash</option>
+   <option value="cheap">Arzonidan qimmatiga</option>
+   <option value="expensive">Qimmatidan arzoniga</option>
+   <option value="rating">Reyting bo'yicha</option>
+   <option value="sold">Eng ko'p sotilgan</option>
+  </select>
+ </div>
+ <div class="products" id="productList"></div>
+</section>
+
+<section class="container" id="favorites">
+ <h2>❤️ Sevimli mahsulotlar</h2>
+ <div class="products" id="favoriteList"></div>
+</section>
+
+<div class="modal" id="detailsModal" onclick="if(event.target===this)closeModal()">
+ <div class="modalbox">
+  <button class="close" onclick="closeModal()">✖</button>
+  <div id="details"></div>
+ </div>
+</div>
+
+<div class="modal" id="cartModal" onclick="if(event.target===this)closeCart()">
+ <div class="modalbox">
+  <button class="close" onclick="closeCart()">✖</button>
+  <h2>🛒 Savatcha</h2>
+  <div id="cartItems"></div>
+  <h3 id="cartTotal"></h3>
+  <button class="add" onclick="openCheckout()">Buyurtma berish</button>
+ </div>
+</div>
+
+<div class="modal" id="checkoutModal" onclick="if(event.target===this)closeCheckout()">
+ <div class="modalbox">
+  <button class="close" onclick="closeCheckout()">✖</button>
+  <h2>Buyurtmani rasmiylashtirish</h2>
+  <form onsubmit="checkout(event)">
+   <div class="formgrid">
+    <input id="customerName" required minlength="2" placeholder="Ism familiyangiz">
+    <input id="customerPhone" required type="tel" placeholder="+998 90 123 45 67" pattern="[+]?[0-9 ()-]{9,20}">
+    <input id="customerAddress" required placeholder="Yetkazib berish manzili">
+    <textarea id="customerNote" rows="3" placeholder="Qo'shimcha izoh (ixtiyoriy)"></textarea>
+   </div>
+   <h3 id="checkoutTotal"></h3>
+   <button class="add" type="submit">Buyurtmani tasdiqlash</button>
+  </form>
+ </div>
+</div>
+
+<footer>
+ <h2>UNO</h2>
+ <p>Biz bilan xarid qilish yanada qulay!</p>
+ <p>© 2026 UNO Internet Do'kon</p>
+</footer>
+
 <script>
-const products=[
-["Simsiz quloqchin","tech","🎧",420000,4.8],["Smartfon X12","tech","📱",3850000,4.7],["Noutbuk Pro 14","tech","💻",8900000,4.9],["Aqlli soat","tech","⌚",590000,4.5],
-["Bluetooth kolonka","tech","🔊",310000,4.6],["Planshet Lite","tech","📲",2150000,4.4],["Futbolka Classic","style","👕",115000,4.5],["Ayollar sumkasi","style","👜",275000,4.7],
-["Qishki kurtka","style","🧥",520000,4.8],["Kundalik krossovka","style","👟",390000,4.6],["Klassik ko‘ylak","style","👔",210000,4.3],["Sport kostyum","style","🥋",340000,4.6],
-["Stol chirog‘i","home","💡",175000,4.4],["Elektr choynak","home","🫖",225000,4.5],["Uy gilami","home","🧶",780000,4.7],["Changyutgich","home","🧹",1250000,4.6],
-["Yostiq to‘plami","home","🛏️",160000,4.3],["Oshxona idishlari","home","🍽️",245000,4.5],["Futbol to‘pi","sport","⚽",185000,4.8],["Sport sumkasi","sport","🎒",230000,4.4],
-["Gantel to‘plami","sport","🏋️",320000,4.6],["Yoga gilami","sport","🧘",145000,4.5],["Velosiped shlemi","sport","🚴",260000,4.7],["Termos","home","🥤",99000,4.2]
-].map((p,i)=>({id:i+1,name:p[0],cat:p[1],emoji:p[2],price:p[3],rating:p[4],stock:18+i*2,sold:40+i*13,reviewCount:5+i%8}));
-function load(key,fallback){try{return JSON.parse(localStorage.getItem("nova_"+key))??fallback}catch(e){return fallback}}
-let cart=load("cart",[]),favorites=load("favorites",[]),orders=load("orders",[]);
-const money=n=>Number(n).toLocaleString("uz-UZ")+" so‘m";
-function save(){localStorage.setItem("nova_cart",JSON.stringify(cart));localStorage.setItem("nova_favorites",JSON.stringify(favorites));localStorage.setItem("nova_orders",JSON.stringify(orders))}
-function card(p){return `<article class="product"><div class="visual"><span class="tag">${p.sold>150?"KO‘P TANLANGAN":"NOVA TANLOVI"}</span>${p.emoji}</div><div class="pbody"><h3>${p.name}</h3><div class="rating">★★★★★ ${p.rating}/5 · ${p.reviewCount} baho</div><div class="price">${money(p.price)}</div><div class="sub">📦 Omborda: ${p.stock} dona<br>🛍 Sotilgan: ${p.sold} dona</div><div class="buttons"><button class="more" onclick="details(${p.id})">Ko‘rish</button><button class="buy" onclick="addToCart(${p.id})">+ Savat</button><button class="more" onclick="toggleFavorite(${p.id})">${favorites.includes(p.id)?"♥":"♡"}</button></div></div></article>`}
-function render(){const q=document.getElementById("search").value.toLowerCase(),c=document.getElementById("category").value,s=document.getElementById("sort").value;let list=products.filter(p=>p.name.toLowerCase().includes(q)&&(c==="all"||p.cat===c));if(s==="low")list.sort((a,b)=>a.price-b.price);if(s==="high")list.sort((a,b)=>b.price-a.price);if(s==="rating")list.sort((a,b)=>b.rating-a.rating);document.getElementById("products").innerHTML=list.length?list.map(card).join(""):'<div class="empty">Hech narsa topilmadi.</div>';document.getElementById("popularList").innerHTML=products.slice().sort((a,b)=>b.sold-a.sold).slice(0,4).map(card).join("");document.getElementById("cartCount").textContent=cart.reduce((a,x)=>a+x.qty,0);document.getElementById("favCount").textContent=favorites.length;document.getElementById("orderTotal").textContent=orders.length}
-function addToCart(id){let p=products.find(x=>x.id===id),item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});save();render();alert("Mahsulot savatga qo‘shildi!")}
-function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save();render()}
-function showModal(title,body){document.getElementById("modalTitle").textContent=title;document.getElementById("modalBody").innerHTML=body;document.getElementById("modal").style.display="flex"}
-function closeModal(){document.getElementById("modal").style.display="none"}
-function details(id){const p=products.find(x=>x.id===id);showModal(p.name,`<div style="font-size:75px;text-align:center;background:#eef3e9;padding:22px;border-radius:14px">${p.emoji}</div><h2 class="price">${money(p.price)}</h2><p>⭐ Reyting: ${p.rating}/5</p><p>📦 Omborda: ${p.stock} dona</p><p>🛍 Sotilgan: ${p.sold} dona</p><p>Mijozlar bahosi: ${p.rating}/5</p><button class="primary" onclick="addToCart(${p.id});closeModal()">Savatga qo‘shish</button>`)}
-function openCart(){const lines=cart.map(x=>{const p=products.find(y=>y.id===x.id);return `<div class="cartline"><div><b>${p.name}</b><br>${money(p.price)} × ${x.qty}</div><div><button onclick="changeQty(${p.id},-1)">−</button> ${x.qty} <button onclick="changeQty(${p.id},1)">+</button> <button onclick="removeItem(${p.id})">✕</button></div></div>`}).join("");const total=cart.reduce((a,x)=>a+products.find(p=>p.id===x.id).price*x.qty,0);showModal("Savatcha",`${lines||'<p class="empty">Savatcha hozircha bo‘sh.</p>'}<h3>Jami: ${money(total)}</h3>${cart.length?'<button class="primary" onclick="checkoutForm()">Buyurtma berish</button>':""}`)}
-function changeQty(id,n){const x=cart.find(a=>a.id===id);if(x){x.qty+=n;if(x.qty<1)cart=cart.filter(a=>a.id!==id)}save();openCart();render()}
-function removeItem(id){cart=cart.filter(x=>x.id!==id);save();openCart();render()}
-function checkoutForm(){const total=cart.reduce((a,x)=>a+products.find(p=>p.id===x.id).price*x.qty,0);showModal("Buyurtmani rasmiylashtirish",`<form onsubmit="submitOrder(event)"><div class="field"><label>Ism familiya</label><input id="buyerName" required placeholder="Ismingiz"></div><div class="field"><label>Telefon raqam</label><input id="buyerPhone" required type="tel" placeholder="+998 90 123 45 67"></div><div class="field"><label>Yetkazib berish manzili</label><input id="buyerAddress" required placeholder="Tuman, ko‘cha, uy"></div><div class="field"><label>Izoh (ixtiyoriy)</label><textarea id="buyerNote" rows="2"></textarea></div><h3>Jami: ${money(total)}</h3><button class="primary" type="submit">Buyurtmani tasdiqlash</button></form>`)}
-function submitOrder(e){e.preventDefault();const name=document.getElementById("buyerName").value.trim(),phone=document.getElementById("buyerPhone").value.trim(),address=document.getElementById("buyerAddress").value.trim(),note=document.getElementById("buyerNote").value.trim();const items=cart.map(x=>{const p=products.find(y=>y.id===x.id);return {name:p.name,qty:x.qty,price:p.price}});const total=cart.reduce((a,x)=>a+products.find(p=>p.id===x.id).price*x.qty,0);orders.push({name,phone,address,note,items,total,date:new Date().toLocaleString("uz-UZ")});cart=[];save();render();showModal("Buyurtma qabul qilindi","<p>Rahmat! Buyurtmangiz muvaffaqiyatli qabul qilindi.</p><p>Jami: <b>"+money(total)+"</b></p><button class='primary' onclick='closeModal()'>Yopish</button>")}
-function openFavorites(){const list=products.filter(p=>favorites.includes(p.id));showModal("Sevimli mahsulotlar",list.length?'<div class="grid">'+list.map(card).join("")+'</div>':'<p class="empty">Sevimli mahsulotlar hali yo‘q.</p>')}
-document.getElementById("productTotal").textContent=products.length;render();
+const names=[
+["iPhone 15 Pro","electronics","📱",12500000],
+["Samsung Galaxy S24","electronics","📱",9500000],
+["Redmi Note 13","electronics","📱",2800000],
+["Lenovo noutbuk","electronics","💻",7200000],
+["HP noutbuk","electronics","💻",6800000],
+["MacBook Air","electronics","💻",14500000],
+["Smart soat","electronics","⌚",650000],
+["Bluetooth quloqchin","electronics","🎧",350000],
+["Televizor Samsung","electronics","📺",6200000],
+["Planshet","electronics","📲",3200000],
+["Erkaklar futbolkasi","clothes","👕",120000],
+["Ayollar ko'ylagi","clothes","👗",250000],
+["Qishki kurtka","clothes","🧥",450000],
+["Sport kiyimi","clothes","🥋",320000],
+["Jinsi shim","clothes","👖",220000],
+["Klassik ko'ylak","clothes","👔",180000],
+["Ayollar sumkasi","clothes","👜",390000],
+["Qishki shapka","clothes","🧢",90000],
+["Sport krossovka","shoes","👟",550000],
+["Oq krossovka","shoes","👟",420000],
+["Erkaklar tuflisi","shoes","👞",480000],
+["Ayollar tuflisi","shoes","👠",350000],
+["Bolalar oyoq kiyimi","shoes","👟",190000],
+["Qishki etik","shoes","🥾",520000],
+["Uy uchun gilam","home","🧶",850000],
+["Stol lampasi","home","💡",180000],
+["Oshxona idishlari","home","🍽️",250000],
+["Elektr choynak","home","🫖",230000],
+["Changyutgich","home","🧹",1100000],
+["Mikroto'lqinli pech","home","📦",1250000],
+["Dazmol","home","♨️",320000],
+["Konditsioner","home","❄️",4500000],
+["Kreslo","home","🪑",950000],
+["Kompyuter stoli","home","🪵",750000],
+["Yostiq to'plami","home","🛏️",160000],
+["Sport sumkasi","clothes","🎒",210000],
+["Fotoapparat","electronics","📷",5200000],
+["Printer","electronics","🖨️",1850000],
+["Powerbank","electronics","🔋",220000],
+["O'yin klaviaturasi","electronics","⌨️",390000]
+];
+
+const photos=[
+"photo-1511707171634-5f897ff02aa9",
+"photo-1598327105666-5b89351aff97",
+"photo-1598327105666-5b89351aff97",
+"photo-1496181133206-80ce9b88a853",
+"photo-1496181133206-80ce9b88a853",
+"photo-1517336714731-489689fd1ca8",
+"photo-1523275335684-37898b6baf30",
+"photo-1505740420928-5e560c06d30e",
+"photo-1593359677879-a4bb92f829d1",
+"photo-1544244015-0df4b3ffc6b0",
+"photo-1521572163474-6864f9cf17ab",
+"photo-1515372039744-b8f02a3ae446",
+"photo-1544923246-77307dd654cb",
+"photo-1517836357463-d25dfeac3438",
+"photo-1542272604-787c3835535d",
+"photo-1596755094514-f87e34085b2c",
+"photo-1584917865442-de89df76afd3",
+"photo-1521369909029-2afed882baee",
+"photo-1542291026-7eec264c27ff",
+"photo-1542291026-7eec264c27ff",
+"photo-1614252369475-531eba835eb1",
+"photo-1543163521-1bf539c55dd2",
+"photo-1514989940723-e8e51635b782",
+"photo-1542291026-7eec264c27ff",
+"photo-1600210492486-724fe5c67fb0",
+"photo-1507473885765-e6ed057f782c",
+"photo-1490312278390-ab64016e0aa9",
+"photo-1602143407151-7111542de6e8",
+"photo-1558317374-067fb5f30001",
+"photo-1585238342024-78d387f4a707",
+"photo-1585771724684-38269d6639fd",
+"photo-1631545806609-0b6e8e5b9b5b",
+"photo-1505693416388-ac5ce068fe85",
+"photo-1497366754035-f200968a6e72",
+"photo-1616627451515-cbc80e6ecee5",
+"photo-1553062407-98eeb64c6a62",
+"photo-1516035069371-29a1b244cc32",
+"photo-1498050108023-c5249f4df085",
+"photo-1609592806596-b43bada2f4c3",
+"photo-1587829741301-dc798b83add3"
+];
+
+const products=names.map((n,i)=>({
+ id:i+1,
+ name:n[0],
+ category:n[1],
+ emoji:n[2],
+ price:n[3],
+ image:"https://images.unsplash.com/"+photos[i]+"?auto=format&fit=crop&w=600&q=80",
+ rating:Number((4.2+(i%8)*0.1).toFixed(1)),
+ sold:125+i*37,
+ stock:85+i*3,
+ delivery:15000+(i%4)*5000,
+ sellers:2+(i%9),
+ reviews:[
+  {name:"Aziz",stars:5,text:"Mahsulot juda yaxshi, sifati yoqdi!"},
+  {name:"Madina",stars:4,text:"Narxiga yarasha yaxshi mahsulot."},
+  {name:"Javohir",stars:5,text:"Yetkazib berish tez bo'ldi."}
+ ]
+}));
+
+function load(key,fallback){
+ try{return JSON.parse(localStorage.getItem(key))??fallback}
+ catch{return fallback}
+}
+
+let favorites=load("shopFavorites",[]);
+let cart=load("shopCart",[]);
+let orders=load("shopOrders",[]);
+
+favorites=favorites.filter(id=>products.some(p=>p.id===id));
+cart=cart.filter(x=>x&&products.some(p=>p.id===x.id)&&Number.isInteger(x.qty)&&x.qty>0);
+
+function save(){
+ try{
+  localStorage.setItem("shopFavorites",JSON.stringify(favorites));
+  localStorage.setItem("shopCart",JSON.stringify(cart));
+  localStorage.setItem("shopOrders",JSON.stringify(orders));
+  localStorage.setItem("shopStock",JSON.stringify(
+   products.map(p=>({id:p.id,stock:p.stock,sold:p.sold}))
+  ));
+ }catch(e){console.error("Saqlash xatosi:",e)}
+}
+
+function loadStock(){
+ const saved=load("shopStock",[]);
+ saved.forEach(x=>{
+  const p=products.find(p=>p.id===x.id);
+  if(p&&Number.isFinite(x.stock)&&Number.isFinite(x.sold)){
+   p.stock=Math.max(0,x.stock);
+   p.sold=Math.max(0,x.sold);
+  }
+ });
+}
+
+function money(n){
+ return Number(n).toLocaleString("uz-UZ")+" so'm";
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function imageHTML(p,large=false){
+ const cls=large?'style="width:100%;height:220px;object-fit:cover;border-radius:10px"':'class="photo"';
+ return `<img ${cls} src="${p.image}" alt="${escapeHTML(p.name)}" loading="lazy"
+ onerror="this.onerror=null;this.outerHTML='<div class=photo>${p.emoji}</div>'">`;
+}
+
+function card(p){
+ return `
+ <div class="card">
+  ${imageHTML(p)}
+  <div class="info">
+   <h3>${escapeHTML(p.name)}</h3>
+   <div>⭐ ${p.rating}/5 (${p.reviews.length} izoh)</div>
+   <div class="price">${money(p.price)}</div>
+   <div class="detail">
+    🛍 Sotilgan: ${p.sold} ta<br>
+    📦 Omborda: ${p.stock} ta<br>
+    🚚 Yetkazish: ${money(p.delivery)}<br>
+    👥 Sotuvchilar: ${p.sellers} ta
+   </div>
+   <div class="actions">
+    <button class="heart" onclick="favorite(${p.id})">${favorites.includes(p.id)?"❤️":"♡"}</button>
+    <button onclick="details(${p.id})">Batafsil</button>
+    <button class="add" onclick="addCart(${p.id})" ${p.stock===0?"disabled":""}>Savatga</button>
+   </div>
+  </div>
+ </div>`;
+}
+
+function render(){
+ const search=document.getElementById("search").value.trim().toLowerCase();
+ const category=document.getElementById("category").value;
+ const sort=document.getElementById("sort").value;
+
+ let list=products.filter(p=>
+  p.name.toLowerCase().includes(search)&&
+  (category==="all"||p.category===category)
+ );
+
+ if(sort==="cheap")list.sort((a,b)=>a.price-b.price);
+ if(sort==="expensive")list.sort((a,b)=>b.price-a.price);
+ if(sort==="rating")list.sort((a,b)=>b.rating-a.rating);
+ if(sort==="sold")list.sort((a,b)=>b.sold-a.sold);
+
+ document.getElementById("productList").innerHTML=
+ list.length?list.map(card).join(""):'<div class="empty">Mahsulot topilmadi.</div>';
+
+ renderFavorites();
+ updateCart();
+ document.getElementById("orderCount").textContent=orders.length;
+}
+
+function favorite(id){
+ favorites=favorites.includes(id)?
+  favorites.filter(x=>x!==id):[...favorites,id];
+ save();
+ render();
+}
+
+function renderFavorites(){
+ document.getElementById("favCount").textContent=favorites.length;
+ const list=products.filter(p=>favorites.includes(p.id));
+ document.getElementById("favoriteList").innerHTML=
+ list.length?list.map(card).join(""):'<div class="empty">Sevimli mahsulotlar hozircha yo‘q.</div>';
+}
+
+function showFavorites(){
+ document.getElementById("favorites").scrollIntoView({behavior:"smooth"});
+}
+
+function details(id){
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
+
+ document.getElementById("details").innerHTML=`
+  ${imageHTML(p,true)}
+  <h2>${escapeHTML(p.name)}</h2>
+  <h3 class="price">${money(p.price)}</h3>
+  <p>⭐ Reyting: ${p.rating}/5</p>
+  <p>🛍 Sotilgan: ${p.sold} ta</p>
+  <p>📦 Omborda: ${p.stock} ta</p>
+  <p>🚚 Yetkazib berish: ${money(p.delivery)}</p>
+  <p>👥 Sotuvchilar: ${p.sellers} ta</p>
+  <h3>Mijozlar izohlari</h3>
+  ${p.reviews.map(r=>`
+   <div class="review">
+    <b>${escapeHTML(r.name)}</b> ⭐ ${r.stars}/5
+    <p>${escapeHTML(r.text)}</p>
+   </div>`).join("")}
+  <button class="add" onclick="addCart(${p.id});closeModal()">Savatga qo'shish</button>
+ `;
+ document.getElementById("detailsModal").style.display="flex";
+}
+
+function closeModal(){
+ document.getElementById("detailsModal").style.display="none";
+}
+
+function addCart(id){
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
+
+ const item=cart.find(x=>x.id===id);
+ if(p.stock<=0){alert("Mahsulot omborda qolmagan!");return}
+
+ if(item){
+  if(item.qty>=p.stock){alert("Omborda yetarli mahsulot yo'q!");return}
+  item.qty++;
+ }else{
+  cart.push({id:id,qty:1});
+ }
+
+ save();
+ updateCart();
+ alert("Mahsulot savatga qo'shildi!");
+}
+
+function updateCart(){
+ document.getElementById("cartCount").textContent=
+ cart.reduce((sum,x)=>sum+x.qty,0);
+}
+
+function showCart(){
+ renderCart();
+ document.getElementById("cartModal").style.display="flex";
+}
+
+function closeCart(){
+ document.getElementById("cartModal").style.display="none";
+}
+
+function renderCart(){
+ let total=0;
+ const box=document.getElementById("cartItems");
+
+ if(cart.length===0){
+  box.innerHTML='<div class="empty">Savatcha bo‘sh.</div>';
+  document.getElementById("cartTotal").textContent="";
+  return;
+ }
+
+ box.innerHTML=cart.map(item=>{
+  const p=products.find(x=>x.id===item.id);
+  if(!p)return "";
+
+  total+=(p.price+p.delivery)*item.qty;
+
+  return `
+   <div class="cartrow">
+    <b>${escapeHTML(p.name)}</b><br>
+    ${money(p.price)} × ${item.qty}<br>
+    Yetkazish: ${money(p.delivery)}<br>
+    <button onclick="changeQty(${p.id},-1)">−</button>
+    <button onclick="changeQty(${p.id},1)">+</button>
+    <button onclick="removeCart(${p.id})">O'chirish</button>
+   </div>`;
+ }).join("");
+
+ document.getElementById("cartTotal").textContent="Jami: "+money(total);
+}
+
+function changeQty(id,amount){
+ const item=cart.find(x=>x.id===id);
+ const p=products.find(x=>x.id===id);
+ if(!item||!p)return;
+
+ if(amount>0&&item.qty>=p.stock){
+  alert("Omborda yetarli mahsulot yo'q!");
+  return;
+ }
+
+ item.qty+=amount;
+ if(item.qty<=0){
+  cart=cart.filter(x=>x.id!==id);
+ }
+ save();
+ renderCart();
+ updateCart();
+}
+
+function removeCart(id){
+ cart=cart.filter(x=>x.id!==id);
+ save();
+ renderCart();
+ updateCart();
+}
+
+function openCheckout(){
+ if(!cart.length){alert("Savatcha bo'sh!");return}
+
+ for(const item of cart){
+  const p=products.find(x=>x.id===item.id);
+  if(!p||item.qty>p.stock){
+   alert("Mahsulotlardan biri omborda yetarli emas!");
+   return;
+  }
+ }
+
+ let total=0;
+ cart.forEach(item=>{
+  const p=products.find(x=>x.id===item.id);
+  total+=(p.price+p.delivery)*item.qty;
+ });
+
+ document.getElementById("checkoutTotal").textContent="Jami: "+money(total);
+ document.getElementById("checkoutModal").style.display="flex";
+}
+
+function closeCheckout(){
+ document.getElementById("checkoutModal").style.display="none";
+}
+
+function checkout(event){
+ event.preventDefault();
+
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+ const note=document.getElementById("customerNote").value.trim();
+
+ if(!name||!phone||!address)return;
+
+ for(const item of cart){
+  const p=products.find(x=>x.id===item.id);
+  if(!p||item.qty>p.stock){
+   alert("Mahsulot omborda yetarli emas!");
+   return;
+  }
+ }
+
+ let total=0;
+ const orderItems=cart.map(item=>{
+  const p=products.find(x=>x.id===item.id);
+  total+=(p.price+p.delivery)*item.qty;
+  return {name:p.name,price:p.price,qty:item.qty};
+ });
+
+ cart.forEach(item=>{
+  const p=products.find(x=>x.id===item.id);
+  p.stock-=item.qty;
+  p.sold+=item.qty;
+ });
+
+ orders.push({
+  id:Date.now(),
+  name,phone,address,note,total,
+  items:orderItems,
+  date:new Date().toLocaleString("uz-UZ")
+ });
+
+ save();
+
+ alert(
+  "Buyurtma qabul qilindi!\n"+
+  "Mijoz: "+name+"\n"+
+  "Telefon: "+phone+"\n"+
+  "Manzil: "+address+"\n"+
+  "Jami: "+money(total)
+ );
+
+ cart=[];
+ save();
+ render();
+ closeCheckout();
+ closeCart();
+ document.getElementById("checkoutForm")?.reset();
+}
+
+loadStock();
+render();
 </script>
 </body>
 </html>
